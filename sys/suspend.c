@@ -10,8 +10,20 @@
  *  suspend  --  suspend a process, placing it in hibernation
  *------------------------------------------------------------------------
  */
+
+int track;
+int counts[NPROC][27];
+unsigned long time_taken[NPROC][27];
+unsigned long ctr1000;
+unsigned long start_time;
+
 SYSCALL	suspend(int pid)
 {
+	if(track) {
+		counts[currpid][24]++;
+		start_time = ctr1000;
+	}
+
 	STATWORD ps;    
 	struct	pentry	*pptr;		/* pointer to proc. tab. entry	*/
 	int	prio;			/* priority returned		*/
@@ -20,6 +32,9 @@ SYSCALL	suspend(int pid)
 	if (isbadpid(pid) || pid==NULLPROC ||
 	 ((pptr= &proctab[pid])->pstate!=PRCURR && pptr->pstate!=PRREADY)) {
 		restore(ps);
+		if(track) {
+			time_taken[currpid][24] += (ctr1000 - start_time);
+		}
 		return(SYSERR);
 	}
 	if (pptr->pstate == PRREADY) {
@@ -32,5 +47,10 @@ SYSCALL	suspend(int pid)
 	}
 	prio = pptr->pprio;
 	restore(ps);
+
+	if(track) {
+		time_taken[currpid][24] += (ctr1000 - start_time);
+	}
+
 	return(prio);
 }

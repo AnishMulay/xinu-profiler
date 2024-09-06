@@ -4,19 +4,35 @@
 #include <kernel.h>
 #include <mem.h>
 #include <stdio.h>
+#include <proc.h>
 
 /*------------------------------------------------------------------------
  *  freemem  --  free a memory block, returning it to memlist
  *------------------------------------------------------------------------
  */
+
+int track;
+int counts[NPROC][27];
+unsigned long time_taken[NPROC][27];
+unsigned long ctr1000;
+unsigned long start_time;
+
 SYSCALL	freemem(struct mblock *block, unsigned size)
 {
+	if(track) {
+		counts[currpid][0]++;
+		start_time = ctr1000;
+	}
+
 	STATWORD ps;    
 	struct	mblock	*p, *q;
 	unsigned top;
 
 	if (size==0 || (unsigned)block>(unsigned)maxaddr
 	    || ((unsigned)block)<((unsigned) &end))
+		if(track) {
+			time_taken[currpid][0] += (ctr1000 - start_time);
+		}
 		return(SYSERR);
 	size = (unsigned)roundmb(size);
 	disable(ps);
@@ -27,6 +43,9 @@ SYSCALL	freemem(struct mblock *block, unsigned size)
 	if (((top=q->mlen+(unsigned)q)>(unsigned)block && q!= &memlist) ||
 	    (p!=NULL && (size+(unsigned)block) > (unsigned)p )) {
 		restore(ps);
+		if(track) {
+			time_taken[currpid][0] += (ctr1000 - start_time);
+		}
 		return(SYSERR);
 	}
 	if ( q!= &memlist && top == (unsigned)block )
@@ -42,5 +61,10 @@ SYSCALL	freemem(struct mblock *block, unsigned size)
 		q->mnext = p->mnext;
 	}
 	restore(ps);
+
+	if(track) {
+		time_taken[currpid][0] += (ctr1000 - start_time);
+	}
+
 	return(OK);
 }

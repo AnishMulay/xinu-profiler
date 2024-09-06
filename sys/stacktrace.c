@@ -14,12 +14,27 @@ static unsigned long	*ebp;
  * stacktrace - print a stack backtrace for a process
  *------------------------------------------------------------------------
  */
+
+int track;
+int counts[NPROC][27];
+unsigned long time_taken[NPROC][27];
+unsigned long ctr1000;
+unsigned long start_time;
+
 SYSCALL stacktrace(int pid)
 {
+	if(track) {
+		counts[currpid][23]++;
+		start_time = ctr1000;
+	}
+	
 	struct pentry	*proc = &proctab[pid];
 	unsigned long	*sp, *fp;
 
 	if (pid != 0 && isbadpid(pid))
+		if(track) {
+			time_taken[currpid][23] += (ctr1000 - start_time);
+		}
 		return SYSERR;
 	if (pid == currpid) {
 		asm("movl %esp,esp");
@@ -41,6 +56,9 @@ SYSCALL stacktrace(int pid)
 		fp = (unsigned long *) *sp++;
 		if (fp <= sp) {
 			kprintf("bad stack, fp (%08X) <= sp (%08X)\n", fp, sp);
+			if(track) {
+				time_taken[currpid][23] += (ctr1000 - start_time);
+			}
 			return SYSERR;
 		}
 		kprintf("RET  0x%X\n", *sp);
@@ -49,8 +67,14 @@ SYSCALL stacktrace(int pid)
 	kprintf("MAGIC (should be %X): %X\n", MAGIC, *sp);
 	if (sp != (unsigned long *)proc->pbase) {
 		kprintf("unexpected short stack\n");
+		if(track) {
+			time_taken[currpid][23] += (ctr1000 - start_time);
+		}
 		return SYSERR;
 	}
 #endif
+	if(track) {
+		time_taken[currpid][23] += (ctr1000 - start_time);
+	}
 	return OK;
 }

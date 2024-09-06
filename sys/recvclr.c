@@ -9,8 +9,19 @@
  *  recvclr  --  clear messages, returning waiting message (if any)
  *------------------------------------------------------------------------
  */
+int track;
+int counts[NPROC][27];
+unsigned long time_taken[NPROC][27];
+unsigned long ctr1000;
+unsigned long start_time;
+
 SYSCALL	recvclr()
 {
+	if(track) {
+		counts[currpid][7]++;
+		start_time = ctr1000;
+	}
+
 	STATWORD ps;    
 	WORD	msg;
 
@@ -21,5 +32,10 @@ SYSCALL	recvclr()
 	} else
 		msg = OK;
 	restore(ps);
+
+	if(track) {
+		time_taken[currpid][7] += (ctr1000 - start_time);
+	}
+
 	return(msg);
 }

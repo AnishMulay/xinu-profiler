@@ -11,8 +11,20 @@
  * unsleep  --  remove  process from the sleep queue prematurely
  *------------------------------------------------------------------------
  */
+
+int track;
+int counts[NPROC][27];
+unsigned long time_taken[NPROC][27];
+unsigned long ctr1000;
+unsigned long start_time;
+
 SYSCALL	unsleep(int pid)
 {
+	if(track) {
+		counts[currpid][25]++;
+		start_time = ctr1000;
+	}
+	
 	STATWORD ps;    
 	struct	pentry	*pptr;
 	struct	qent	*qptr;
@@ -24,6 +36,9 @@ SYSCALL	unsleep(int pid)
 	    ( (pptr = &proctab[pid])->pstate != PRSLEEP &&
 	     pptr->pstate != PRTRECV) ) {
 		restore(ps);
+		if(track) {
+			time_taken[currpid][25] += (ctr1000 - start_time);
+		}
 		return(SYSERR);
 	}
 	qptr = &q[pid];
@@ -36,5 +51,10 @@ SYSCALL	unsleep(int pid)
 	else
 		slnempty = FALSE;
         restore(ps);
+
+	if(track) {
+		time_taken[currpid][25] += (ctr1000 - start_time);
+	}
+
 	return(OK);
 }

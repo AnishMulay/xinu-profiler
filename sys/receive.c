@@ -9,8 +9,20 @@
  *  receive  -  wait for a message and return it
  *------------------------------------------------------------------------
  */
+
+int track;
+int counts[NPROC][27];
+unsigned long time_taken[NPROC][27];
+unsigned long ctr1000;
+unsigned long start_time;
+
 SYSCALL	receive()
 {
+	if(track) {
+		counts[currpid][6]++;
+		start_time = ctr1000;
+	}
+
 	STATWORD ps;    
 	struct	pentry	*pptr;
 	WORD	msg;
@@ -24,5 +36,10 @@ SYSCALL	receive()
 	msg = pptr->pmsg;		/* retrieve message		*/
 	pptr->phasmsg = FALSE;
 	restore(ps);
+
+	if(track) {
+		time_taken[currpid][6] += (ctr1000 - start_time);
+	}
+
 	return(msg);
 }
