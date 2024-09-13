@@ -4,15 +4,12 @@
 #include <kernel.h>
 #include <proc.h>
 #include <stdio.h>
+#include <lab0.h>
 
 /*------------------------------------------------------------------------
  *  receive  -  wait for a message and return it
  *------------------------------------------------------------------------
  */
-
-int track;
-int counts[NPROC][27];
-unsigned long time_taken[NPROC][27];
 unsigned long ctr1000;
 
 SYSCALL	receive()

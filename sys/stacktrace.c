@@ -4,6 +4,7 @@
 #include <kernel.h>
 #include <proc.h>
 #include <stdio.h>
+#include <lab0.h>
 
 static unsigned long	*esp;
 static unsigned long	*ebp;
@@ -14,10 +15,6 @@ static unsigned long	*ebp;
  * stacktrace - print a stack backtrace for a process
  *------------------------------------------------------------------------
  */
-
-int track;
-int counts[NPROC][27];
-unsigned long time_taken[NPROC][27];
 unsigned long ctr1000;
 
 SYSCALL stacktrace(int pid)

@@ -3,15 +3,12 @@
 #include <conf.h>
 #include <kernel.h>
 #include <proc.h>
+#include <lab0.h>
 
 /*------------------------------------------------------------------------
  *  setdev  -  set the two device entries in the process table entry
  *------------------------------------------------------------------------
  */
-
-int track;
-int counts[NPROC][27];
-unsigned long time_taken[NPROC][27];
 unsigned long ctr1000;
 
 SYSCALL	setdev(int pid, int dev1, int dev2)

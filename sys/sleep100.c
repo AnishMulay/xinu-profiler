@@ -6,15 +6,12 @@
 #include <q.h>
 #include <sleep.h>
 #include <stdio.h>
+#include <lab0.h>
 
 /*------------------------------------------------------------------------
  * sleep100  --  delay the caller for a time specified in 1/100 of seconds
  *------------------------------------------------------------------------
  */
-
-int track;
-int counts[NPROC][27];
-unsigned long time_taken[NPROC][27];
 unsigned long ctr1000;
 
 SYSCALL sleep100(int n)

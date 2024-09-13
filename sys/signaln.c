@@ -6,15 +6,12 @@
 #include <q.h>
 #include <sem.h>
 #include <stdio.h>
+#include <lab0.h>
 
 /*------------------------------------------------------------------------
  *  signaln -- signal a semaphore n times
  *------------------------------------------------------------------------
  */
-
-int track;
-int counts[NPROC][27];
-unsigned long time_taken[NPROC][27];
 unsigned long ctr1000;
 
 SYSCALL signaln(int sem, int count)

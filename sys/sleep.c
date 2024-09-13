@@ -6,16 +6,13 @@
 #include <q.h>
 #include <sleep.h>
 #include <stdio.h>
+#include <lab0.h>
 
 /*------------------------------------------------------------------------
  * sleep  --  delay the calling process n seconds
  *------------------------------------------------------------------------
  */
-
-extern int track;
-extern int counts[NPROC][27];
-extern unsigned long time_taken[NPROC][27];
-extern unsigned long ctr1000;
+unsigned long ctr1000;
 
 SYSCALL	sleep(int n)
 {

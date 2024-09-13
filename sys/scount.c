@@ -4,14 +4,11 @@
 #include <kernel.h>
 #include <sem.h>
 #include <proc.h>
+#include <lab0.h>
 /*------------------------------------------------------------------------
  *  scount  --  return a semaphore count
  *------------------------------------------------------------------------
  */
-
-int track;
-int counts[NPROC][27];
-unsigned long time_taken[NPROC][27];
 unsigned long ctr1000;
 
 SYSCALL scount(int sem)

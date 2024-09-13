@@ -6,6 +6,7 @@
 #include <q.h>
 #include <sem.h>
 #include <stdio.h>
+#include <lab0.h>
 
 LOCAL int newsem();
 
@@ -13,10 +14,6 @@ LOCAL int newsem();
  * screate  --  create and initialize a semaphore, returning its id
  *------------------------------------------------------------------------
  */
-
-int track;
-int counts[NPROC][27];
-unsigned long time_taken[NPROC][27];
 unsigned long ctr1000;
 
 SYSCALL screate(int count)

@@ -5,15 +5,12 @@
 #include <mem.h>
 #include <stdio.h>
 #include <proc.h>
+#include <lab0.h>
 
 /*------------------------------------------------------------------------
  *  freemem  --  free a memory block, returning it to memlist
  *------------------------------------------------------------------------
  */
-
-int track;
-int counts[NPROC][27];
-unsigned long time_taken[NPROC][27];
 unsigned long ctr1000;
 
 SYSCALL	freemem(struct mblock *block, unsigned size)

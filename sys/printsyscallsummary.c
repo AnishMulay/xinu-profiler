@@ -2,8 +2,9 @@
 #include <kernel.h>
 #include <proc.h>
 #include <stdio.h>
+#include <lab0.h>
 
-char* syscalls[27] = {
+extern char* syscalls[27] = {
     "freemem",
     "chprio",
     "getpid",

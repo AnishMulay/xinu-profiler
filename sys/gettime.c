@@ -4,6 +4,7 @@
 #include <kernel.h>
 #include <date.h>
 #include <proc.h>
+#include <lab0.h>
 
 extern int getutim(unsigned long *);
 
@@ -11,10 +12,6 @@ extern int getutim(unsigned long *);
  *  gettime  -  get local time in seconds past Jan 1, 1970
  *------------------------------------------------------------------------
  */
-
-int track;
-int counts[NPROC][27];
-unsigned long time_taken[NPROC][27];
 unsigned long ctr1000;
 
 SYSCALL	gettime(long *timvar)
