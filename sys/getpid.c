@@ -13,10 +13,10 @@ int track;
 int counts[NPROC][27];
 unsigned long time_taken[NPROC][27];
 unsigned long ctr1000;
-unsigned long start_time;
 
 SYSCALL getpid()
 {
+	unsigned long start_time;
 	if(track) {
 		counts[currpid][2]++;
 		start_time = ctr1000;

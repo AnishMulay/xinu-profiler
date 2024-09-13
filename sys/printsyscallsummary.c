@@ -39,6 +39,12 @@ unsigned long time_taken[NPROC][27];
 
 void syscallsummary_start() {
     int i, j;
+    for(i=0; i<NPROC; i++) {
+        for(j=0; j<27; j++) {
+            counts[i][j] = 0;
+            time_taken[i][j] = 0;
+        }
+    }
     track = 1;
 }
 
@@ -50,8 +56,8 @@ void printsyscallsummary() {
     int i, j;
     kprintf("void printsyscallsummary()\n");
     for(i=0; i<NPROC; i++) {
-        if(proctab[i].pstate != '\002') {
-            kprintf("Process [pid:%d]\n", i);
+        if(1) {
+            kprintf("Process [pid:%d] [%s] [%c]\n", i, proctab[i].pname, proctab[i].pstate);
             int empty = 27;
             for(j=0; j<27; j++) {
                 if(counts[i][j] != 0) {

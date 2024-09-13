@@ -12,32 +12,26 @@
  *------------------------------------------------------------------------
  */
 
-int track;
-int counts[NPROC][27];
-unsigned long time_taken[NPROC][27];
-unsigned long ctr1000;
-unsigned long start_time;
+extern int track;
+extern int counts[NPROC][27];
+extern unsigned long time_taken[NPROC][27];
+extern unsigned long ctr1000;
 
 SYSCALL	sleep(int n)
 {
-	if(track) {
+	unsigned long start_time;
+	if(track==1) {
 		counts[currpid][18]++;
 		start_time = ctr1000;
 	}
 
 	STATWORD ps;    
 	if (n<0 || clkruns==0)
-		if(track) {
-			time_taken[currpid][18] += (ctr1000 - start_time);
-		}
 		return(SYSERR);
 	if (n == 0) {
 	        disable(ps);
 		resched();
 		restore(ps);
-		if(track) {
-			time_taken[currpid][18] += (ctr1000 - start_time);
-		}
 		return(OK);
 	}
 	while (n >= 1000) {
@@ -47,7 +41,7 @@ SYSCALL	sleep(int n)
 	if (n > 0)
 		sleep10(10*n);
 
-	if(track) {
+	if(track==1) {
 		time_taken[currpid][18] += (ctr1000 - start_time);
 	}
 

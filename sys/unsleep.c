@@ -16,10 +16,10 @@ int track;
 int counts[NPROC][27];
 unsigned long time_taken[NPROC][27];
 unsigned long ctr1000;
-unsigned long start_time;
 
 SYSCALL	unsleep(int pid)
 {
+	unsigned long start_time;
 	if(track) {
 		counts[currpid][25]++;
 		start_time = ctr1000;
@@ -36,9 +36,6 @@ SYSCALL	unsleep(int pid)
 	    ( (pptr = &proctab[pid])->pstate != PRSLEEP &&
 	     pptr->pstate != PRTRECV) ) {
 		restore(ps);
-		if(track) {
-			time_taken[currpid][25] += (ctr1000 - start_time);
-		}
 		return(SYSERR);
 	}
 	qptr = &q[pid];

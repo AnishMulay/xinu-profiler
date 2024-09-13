@@ -16,10 +16,10 @@ int track;
 int counts[NPROC][27];
 unsigned long time_taken[NPROC][27];
 unsigned long ctr1000;
-unsigned long start_time;
 
 SYSCALL sleep1000(int n)
 {
+	unsigned long start_time;
 	if(track) {
 		counts[currpid][21]++;
 		start_time = ctr1000;
@@ -28,9 +28,6 @@ SYSCALL sleep1000(int n)
 	STATWORD ps;    
 
 	if (n < 0  || clkruns==0)
-			 if(track) {
-			 	 time_taken[currpid][21] += (ctr1000 - start_time);
-			 }
 	         return(SYSERR);
 	disable(ps);
 	if (n == 0) {		/* sleep1000(0) -> end time slice */

@@ -16,10 +16,10 @@ int track;
 int counts[NPROC][27];
 unsigned long time_taken[NPROC][27];
 unsigned long ctr1000;
-unsigned long start_time;
 
 SYSCALL	recvtim(int maxwait)
 {
+	unsigned long start_time;
 	if(track) {
 		counts[currpid][8]++;
 		start_time = ctr1000;
@@ -30,9 +30,6 @@ SYSCALL	recvtim(int maxwait)
 	int	msg;
 
 	if (maxwait<0 || clkruns == 0)
-		if(track) {
-			time_taken[currpid][8] += (ctr1000 - start_time);
-		}
 		return(SYSERR);
 	disable(ps);
 	pptr = &proctab[currpid];

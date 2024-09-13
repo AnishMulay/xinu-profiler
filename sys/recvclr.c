@@ -13,10 +13,10 @@ int track;
 int counts[NPROC][27];
 unsigned long time_taken[NPROC][27];
 unsigned long ctr1000;
-unsigned long start_time;
 
 SYSCALL	recvclr()
 {
+	unsigned long start_time;
 	if(track) {
 		counts[currpid][7]++;
 		start_time = ctr1000;

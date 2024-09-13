@@ -18,10 +18,10 @@ int track;
 int counts[NPROC][27];
 unsigned long time_taken[NPROC][27];
 unsigned long ctr1000;
-unsigned long start_time;
 
 SYSCALL screate(int count)
 {
+	unsigned long start_time;
 	if(track) {
 		counts[currpid][15]++;
 		start_time = ctr1000;
@@ -33,9 +33,6 @@ SYSCALL screate(int count)
 	disable(ps);
 	if ( count<0 || (sem=newsem())==SYSERR ) {
 		restore(ps);
-		if(track) {
-			time_taken[currpid][15] += (ctr1000 - start_time);
-		}
 		return(SYSERR);
 	}
 	semaph[sem].semcnt = count;
