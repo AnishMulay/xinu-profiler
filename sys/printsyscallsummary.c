@@ -55,24 +55,22 @@ void syscallsummary_stop() {
 
 void printsyscallsummary() {
     int i, j;
-    kprintf("void printsyscallsummary()\n");
+    kprintf("\nvoid printsyscallsummary()\n");
     for(i=0; i<NPROC; i++) {
-        if(1) {
-            kprintf("Process [pid:%d] [%s] [%c]\n", i, proctab[i].pname, proctab[i].pstate);
-            int empty = 27;
+        int empty = 27;
+        for(j=0; j<27; j++) {
+            if(counts[i][j] != 0) {
+                empty--;
+            }
+        }
+        if(empty == 27) {
+            continue;
+        }
+        else {
+            kprintf("Process [pid:%d] [%s]\n", i, proctab[i].pname);
             for(j=0; j<27; j++) {
                 if(counts[i][j] != 0) {
-                    empty--;
-                }
-            }
-            if(empty == 27) {
-                continue;
-            }
-            else {
-                for(j=0; j<27; j++) {
-                    if(counts[i][j] != 0) {
-                        kprintf("   Syscall: sys_%s, count: %d, average execution time: %d (ms)\n", syscalls[j], counts[i][j], (time_taken[i][j]));
-                    }
+                    kprintf("   Syscall: sys_%s, count: %d, average execution time: %d (ms)\n", syscalls[j], counts[i][j], (time_taken[i][j]/counts[i][j]));
                 }
             }
         }

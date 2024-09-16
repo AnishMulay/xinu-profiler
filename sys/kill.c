@@ -49,6 +49,10 @@ SYSCALL kill(int pid)
 	send(pptr->pnxtkin, pid);
 
 	freestk(pptr->pbase, pptr->pstklen);
+	if(track) {
+		time_taken[currpid][5] += (ctr1000 - start_time);
+	}
+
 	switch (pptr->pstate) {
 
 	case PRCURR:	pptr->pstate = PRFREE;	/* suicide */
@@ -66,10 +70,6 @@ SYSCALL kill(int pid)
 	default:	pptr->pstate = PRFREE;
 	}
 	restore(ps);
-
-	if(track) {
-		time_taken[currpid][5] += (ctr1000 - start_time);
-	}
 
 	return(OK);
 }

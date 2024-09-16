@@ -32,7 +32,7 @@ void printprocstks(int priority) {
             kprintf("    base: 0x%08x\n", proctab[i].pbase);
             kprintf("    size: %lu\n", proctab[i].pstklen);
             kprintf("    limit: 0x%08x\n", proctab[i].plimit);
-            kprintf("    pointer: 0x%08x\n", sp);
+            kprintf("    pointer: 0x%08x\n\n", sp);
         }
     }
 }
