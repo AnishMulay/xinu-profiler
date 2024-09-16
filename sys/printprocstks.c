@@ -4,14 +4,12 @@
 #include <stdio.h>
 
 static unsigned long	*esp;
-static unsigned long	*ebp;
 
 void printprocstks(int priority) {
     int i;
     for(i=0; i<NPROC; i++) {
         if(proctab[i].pprio > priority) {
             unsigned long* sp;
-            unsigned long* bp;
 
             if(i == currpid) {
                 asm("movl %esp,esp");
@@ -21,18 +19,13 @@ void printprocstks(int priority) {
                 sp = (unsigned long*)proctab[i].pesp;
             }
 
-            kprintf("Process [");
-            int j;
-            for(j=0; j<PNMLEN; j++) {
-                kprintf("%c", proctab[i].pname[j]);
-            }
-            kprintf("]\n");
-            kprintf("    pid: %d\n", i);
-            kprintf("    priority: %d\n", proctab[i].pprio);
-            kprintf("    base: 0x%08x\n", proctab[i].pbase);
-            kprintf("    size: %lu\n", proctab[i].pstklen);
-            kprintf("    limit: 0x%08x\n", proctab[i].plimit);
-            kprintf("    pointer: 0x%08x\n\n", sp);
+            kprintf("Process [%s]\n", proctab[i].pname);
+            kprintf("\tpid: %d\n", i);
+            kprintf("\tpriority: %d\n", proctab[i].pprio);
+            kprintf("\tbase: 0x%08x\n", proctab[i].pbase);
+            kprintf("\tsize: %lu\n", proctab[i].pstklen);
+            kprintf("\tlimit: 0x%08x\n", proctab[i].plimit);
+            kprintf("\tpointer: 0x%08x\n\n", sp);
         }
     }
 }

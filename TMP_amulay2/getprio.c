@@ -1,0 +1,38 @@
+/* getprio.c - getprio */
+
+#include <conf.h>
+#include <kernel.h>
+#include <proc.h>
+#include <stdio.h>
+#include <lab0.h>
+
+/*------------------------------------------------------------------------
+ * getprio -- return the scheduling priority of a given process
+ *------------------------------------------------------------------------
+ */
+unsigned long ctr1000;
+
+SYSCALL getprio(int pid)
+{
+	unsigned long start_time;
+	if(track) {
+		counts[currpid][3]++;
+		start_time = ctr1000;
+	}
+
+	STATWORD ps;    
+	struct	pentry	*pptr;
+
+	disable(ps);
+	if (isbadpid(pid) || (pptr = &proctab[pid])->pstate == PRFREE) {
+		restore(ps);
+		return(SYSERR);
+	}
+	restore(ps);
+
+	if(track) {
+		time_taken[currpid][3] += (ctr1000 - start_time);
+	}
+
+	return(pptr->pprio);
+}

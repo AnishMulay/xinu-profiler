@@ -70,9 +70,10 @@ void printsyscallsummary() {
             kprintf("Process [pid:%d] [%s]\n", i, proctab[i].pname);
             for(j=0; j<27; j++) {
                 if(counts[i][j] != 0) {
-                    kprintf("   Syscall: sys_%s, count: %d, average execution time: %d (ms)\n", syscalls[j], counts[i][j], (time_taken[i][j]/counts[i][j]));
+                    kprintf("\tSyscall: sys_%s, count: %d, average execution time: %lu (ms)\n", syscalls[j], counts[i][j], (time_taken[i][j]/counts[i][j]));
                 }
             }
+            kprintf("\n");
         }
     }
 }
