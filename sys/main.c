@@ -2,25 +2,24 @@
 #include <kernel.h>
 #include <proc.h>
 #include <stdio.h>
+#include <profiler.h>
 
 int prX[10];
-void halt();
 
 /*------------------------------------------------------------------------
-*  main  --  user main program
+*  main  --  profiler demonstration entry point
 *------------------------------------------------------------------------
 */
 prch(c)
 char c;
 {
-    int i;
     sleep(2);	
 }
 int main()
 {
     int i;
 
-    kprintf("Task 3 (printsyscallsummary)\n");
+    kprintf("Kernel profiler demo\n");
     syscallsummary_start();
     for(i=0; i<10;i++)
     {

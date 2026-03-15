@@ -7,6 +7,5 @@ if [ -z "$USER" ]; then
        USER=`whoami`
 fi
 HOST=`hostname`
-HOST=`basename $HOST .ncsu.edu`
 VN=`cat vn`
-echo "(CSC501 1-2009 base) #$VN ("$USER"@"$HOST") "`date` > version
+echo "kernel-profiler #$VN ("$USER"@"$HOST") "`date` > version

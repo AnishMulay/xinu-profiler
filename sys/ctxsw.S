@@ -1,6 +1,6 @@
 /* ctxsw.s - ctxsw */
 
-/* DO NOT MODIFY THIS FILE UNTIL THE APPROPRIATE LAB */
+/* Stub context switch implementation retained for this tree. */
 	
 		.text
 		.globl	ctxsw
@@ -14,18 +14,17 @@ ctxsw:
 
 	/*----------------------------------------------------------------
 	 *
-	 * For a futurelab you will insert your version of ctsw here.
+	 * This source file is intentionally a placeholder.
 	 *
-	 * Because this function is obviously critical, in the compile
-	 * directory is ctxsw.o. A backup copy is also in in this (sys) 
-	 * directoy.
+	 * The build links against the checked-in object in compile/ctxsw.o,
+	 * so accidental edits to this file do not affect the boot image
+	 * unless the object is rebuilt on purpose.
 	 *
-	 * Should this file, ctxsw.S get a newer timestamp than 
-	 * compile/ctxsw.o (e.g. you resave this file) simply "touch 
-	 * compile/ctxsw.o" to give it a newer timestamp.
+	 * If this file gets a newer timestamp than compile/ctxsw.o,
+	 * refresh the object timestamp to keep the placeholder from
+	 * replacing the known-good implementation.
 	 *
 	 *----------------------------------------------------------------
 	 */
 		
 	ret
-

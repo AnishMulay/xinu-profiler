@@ -3,7 +3,7 @@
 #include <conf.h>
 #include <kernel.h>
 #include <proc.h>
-#include <lab0.h>
+#include <profiler.h>
 
 /*------------------------------------------------------------------------
  *  setdev  -  set the two device entries in the process table entry

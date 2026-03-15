@@ -4,7 +4,7 @@
 #include <kernel.h>
 #include <proc.h>
 #include <stdio.h>
-#include <lab0.h>
+#include <profiler.h>
 
 static unsigned long	*esp;
 static unsigned long	*ebp;
@@ -31,6 +31,7 @@ SYSCALL stacktrace(int pid)
 	if (pid != 0 && isbadpid(pid))
 		return SYSERR;
 	if (pid == currpid) {
+		/* Capture the live register state before walking the active stack. */
 		asm("movl %esp,esp");
 		asm("movl %ebp,ebp");
 		sp = esp;
@@ -39,7 +40,8 @@ SYSCALL stacktrace(int pid)
 		sp = (unsigned long *)proc->pesp;
 		fp = sp + 2; 		/* where ctxsw leaves it */
 	}
-	kprintf("sp %X fp %X proc->pbase %X\n", sp, fp, proc->pbase);
+	kprintf("Stack trace for %s (pid=%d): sp=%X fp=%X base=%X\n",
+		proc->pname, pid, sp, fp, proc->pbase);
 #ifdef STKDETAIL
 	while (sp < (unsigned long *)proc->pbase) {
 		for (; sp < fp; sp++)
@@ -49,15 +51,15 @@ SYSCALL stacktrace(int pid)
 		kprintf("\nFP   (%08X) %08X (%d)\n", sp, *sp, *sp);
 		fp = (unsigned long *) *sp++;
 		if (fp <= sp) {
-			kprintf("bad stack, fp (%08X) <= sp (%08X)\n", fp, sp);
+			kprintf("invalid frame chain: fp (%08X) <= sp (%08X)\n", fp, sp);
 			return SYSERR;
 		}
 		kprintf("RET  0x%X\n", *sp);
 		sp++;
 	}
-	kprintf("MAGIC (should be %X): %X\n", MAGIC, *sp);
+	kprintf("STACK MAGIC (expected %X): %X\n", MAGIC, *sp);
 	if (sp != (unsigned long *)proc->pbase) {
-		kprintf("unexpected short stack\n");
+		kprintf("stack walk terminated before the sentinel word\n");
 		return SYSERR;
 	}
 #endif

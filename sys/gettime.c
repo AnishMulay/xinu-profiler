@@ -4,7 +4,7 @@
 #include <kernel.h>
 #include <date.h>
 #include <proc.h>
-#include <lab0.h>
+#include <profiler.h>
 
 extern int getutim(unsigned long *);
 

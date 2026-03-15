@@ -5,27 +5,27 @@
 
 static unsigned long	*esp;
 
-void printprocstks(int priority) {
+void printprocstks(int priority)
+{
     int i;
-    for(i=0; i<NPROC; i++) {
-        if(proctab[i].pprio > priority) {
-            unsigned long* sp;
+    for (i = 0; i < NPROC; i++) {
+        if (proctab[i].pprio > priority) {
+            unsigned long *sp;
 
-            if(i == currpid) {
+            /* Read the live stack pointer for the currently executing task. */
+            if (i == currpid) {
                 asm("movl %esp,esp");
                 sp = esp;
-            }
-            else {
-                sp = (unsigned long*)proctab[i].pesp;
+            } else {
+                sp = (unsigned long *)proctab[i].pesp;
             }
 
-            kprintf("Process [%s]\n", proctab[i].pname);
-            kprintf("\tpid: %d\n", i);
+            kprintf("Process %s (pid=%d)\n", proctab[i].pname, i);
             kprintf("\tpriority: %d\n", proctab[i].pprio);
-            kprintf("\tbase: 0x%08x\n", proctab[i].pbase);
-            kprintf("\tsize: %lu\n", proctab[i].pstklen);
-            kprintf("\tlimit: 0x%08x\n", proctab[i].plimit);
-            kprintf("\tpointer: 0x%08x\n\n", sp);
+            kprintf("\tstack base: 0x%08x\n", proctab[i].pbase);
+            kprintf("\tstack size: %lu\n", proctab[i].pstklen);
+            kprintf("\tstack limit: 0x%08x\n", proctab[i].plimit);
+            kprintf("\tstack pointer: 0x%08x\n\n", sp);
         }
     }
 }

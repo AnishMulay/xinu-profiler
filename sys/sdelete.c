@@ -6,7 +6,7 @@
 #include <q.h>
 #include <sem.h>
 #include <stdio.h>
-#include <lab0.h>
+#include <profiler.h>
 
 /*------------------------------------------------------------------------
  * sdelete  --  delete a semaphore by releasing its table entry

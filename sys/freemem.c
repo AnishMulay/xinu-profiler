@@ -5,7 +5,7 @@
 #include <mem.h>
 #include <stdio.h>
 #include <proc.h>
-#include <lab0.h>
+#include <profiler.h>
 
 /*------------------------------------------------------------------------
  *  freemem  --  free a memory block, returning it to memlist

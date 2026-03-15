@@ -6,7 +6,7 @@
 #include <q.h>
 #include <sleep.h>
 #include <stdio.h>
-#include <lab0.h>
+#include <profiler.h>
 
 /*------------------------------------------------------------------------
  * sleep  --  delay the calling process n seconds

@@ -4,7 +4,7 @@
 #include <kernel.h>
 #include <proc.h>
 #include <stdio.h>
-#include <lab0.h>
+#include <profiler.h>
 
 /*------------------------------------------------------------------------
  *  setnok  -  set next-of-kin (notified at death) for a given process

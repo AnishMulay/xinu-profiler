@@ -5,7 +5,7 @@
 #include <proc.h>
 #include <q.h>
 #include <stdio.h>
-#include <lab0.h>
+#include <profiler.h>
 
 /*------------------------------------------------------------------------
  *  suspend  --  suspend a process, placing it in hibernation

@@ -4,7 +4,7 @@
 #include <kernel.h>
 #include <proc.h>
 #include <stdio.h>
-#include <lab0.h>
+#include <profiler.h>
 
 /*------------------------------------------------------------------------
  * getprio -- return the scheduling priority of a given process

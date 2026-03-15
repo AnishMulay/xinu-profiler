@@ -4,7 +4,7 @@
 #include <kernel.h>
 #include <sem.h>
 #include <proc.h>
-#include <lab0.h>
+#include <profiler.h>
 /*------------------------------------------------------------------------
  *  scount  --  return a semaphore count
  *------------------------------------------------------------------------
